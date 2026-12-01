@@ -127,7 +127,7 @@ const translations = {
 // =======================================
 
 const mainGalleryImages = Array.from(
-  { length: 44 },
+  { length: 48 },
   (_, index) => `/g${index + 1}.jpeg`
 );
 
