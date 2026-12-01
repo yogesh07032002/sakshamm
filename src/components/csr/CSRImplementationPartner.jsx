@@ -10,6 +10,7 @@ import {
   ArrowUpRight,
   CheckCircle2,
   ShieldCheck,
+  Award,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -60,6 +61,13 @@ const translations = {
     posterCaption:
       "General Duty Assistant Training Initiative",
 
+    // APPRECIATION MEMENTO
+
+    awardLabel: "APPRECIATION & RECOGNITION",
+
+    awardCaption:
+      "Appreciation Memento from The Ma Foi Foundation",
+
     note:
       "Training and placement support are subject to eligibility and program requirements.",
   },
@@ -104,6 +112,13 @@ const translations = {
     posterCaption:
       "जनरल ड्युटी असिस्टंट प्रशिक्षण उपक्रम",
 
+    // APPRECIATION MEMENTO
+
+    awardLabel: "कार्याची दखल आणि सन्मान",
+
+    awardCaption:
+      "द मा फोई फाउंडेशनतर्फे प्रशंसा स्मृतिचिन्ह",
+
     note:
       "प्रशिक्षण आणि प्लेसमेंट सहाय्य पात्रता व कार्यक्रमाच्या अटींवर अवलंबून आहे.",
   },
@@ -133,10 +148,13 @@ function Reveal({
   const elementRef = useRef(null);
 
   const [visible, setVisible] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const [reducedMotion, setReducedMotion] =
+    useState(false);
 
   useEffect(() => {
     const element = elementRef.current;
+
     if (!element) return;
 
     const motionQuery = window.matchMedia(
@@ -145,7 +163,10 @@ function Reveal({
 
     const updateMotion = () => {
       setReducedMotion(motionQuery.matches);
-      if (motionQuery.matches) setVisible(true);
+
+      if (motionQuery.matches) {
+        setVisible(true);
+      }
     };
 
     updateMotion();
@@ -234,7 +255,10 @@ function Reveal({
 
 export default function CSRImplementationPartner() {
   const { language } = useLanguage();
+
   const t = translations[language] || translations.en;
+
+  const isMarathi = language === "mr";
 
   return (
     <section
@@ -242,7 +266,10 @@ export default function CSRImplementationPartner() {
       aria-labelledby="csr-partner-heading"
       className="relative overflow-hidden bg-white py-14 lg:py-20"
     >
-      {/* BACKGROUND */}
+      {/* ====================================
+          BACKGROUND
+      ==================================== */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
@@ -254,9 +281,9 @@ export default function CSRImplementationPartner() {
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
 
-        {/* ================================= */}
-        {/* SECTION HEADING */}
-        {/* ================================= */}
+        {/* ====================================
+            SECTION HEADING
+        ==================================== */}
 
         <Reveal>
           <div className="mb-9 text-center lg:mb-12">
@@ -282,26 +309,28 @@ export default function CSRImplementationPartner() {
               <span className="text-orange-600">
                 {t.heading2}
               </span>
+
             </h2>
 
           </div>
         </Reveal>
 
-        {/* ================================= */}
-        {/* UPDATED 40% / 60% LAYOUT */}
-        {/* ================================= */}
+        {/* ====================================
+            MAIN 40% / 60% LAYOUT
+        ==================================== */}
 
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
 
-          {/* ================================= */}
-          {/* LEFT SIDE - COMPACT CONTENT */}
-          {/* ================================= */}
+          {/* ====================================
+              LEFT SIDE - CONTENT
+          ==================================== */}
 
           <div className="min-w-0 lg:col-span-5">
 
             <Reveal direction="left">
 
               {/* PARTNERSHIP BADGE */}
+
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-100 bg-orange-50 px-4 py-2">
 
                 <Handshake className="h-4 w-4 text-orange-600" />
@@ -313,6 +342,7 @@ export default function CSRImplementationPartner() {
               </div>
 
               {/* PARTNER NAMES */}
+
               <div className="flex flex-col gap-2">
 
                 <h3 className="text-2xl font-extrabold leading-tight text-[#061B50] sm:text-3xl">
@@ -333,16 +363,17 @@ export default function CSRImplementationPartner() {
 
               </div>
 
-              {/* SHORT DESCRIPTION */}
+              {/* PARTNERSHIP DESCRIPTION */}
+
               <p className="mt-5 text-sm leading-7 text-slate-600">
                 {t.partnershipIntro}
               </p>
 
             </Reveal>
 
-            {/* ================================= */}
-            {/* PROGRAM DETAILS */}
-            {/* ================================= */}
+            {/* ====================================
+                PROGRAM DETAILS
+            ==================================== */}
 
             <Reveal direction="up" delay={100}>
 
@@ -364,9 +395,9 @@ export default function CSRImplementationPartner() {
 
             </Reveal>
 
-            {/* ================================= */}
-            {/* COMPACT HIGHLIGHTS */}
-            {/* ================================= */}
+            {/* ====================================
+                PROGRAM HIGHLIGHTS
+            ==================================== */}
 
             <div className="mt-6 grid grid-cols-2 gap-3">
 
@@ -392,15 +423,16 @@ export default function CSRImplementationPartner() {
                       </span>
 
                     </div>
+
                   </Reveal>
                 );
               })}
 
             </div>
 
-            {/* ================================= */}
-            {/* SHORT IMPACT STATEMENT */}
-            {/* ================================= */}
+            {/* ====================================
+                IMPACT STATEMENT
+            ==================================== */}
 
             <Reveal direction="up" delay={150}>
 
@@ -416,13 +448,15 @@ export default function CSRImplementationPartner() {
 
             </Reveal>
 
-            {/* ================================= */}
-            {/* CTA BUTTONS */}
-            {/* ================================= */}
+            {/* ====================================
+                CTA BUTTONS
+            ==================================== */}
 
             <Reveal direction="up" delay={180}>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
+
+                {/* EXPLORE PROGRAM */}
 
                 <Link
                   to="/programs#featured-gda"
@@ -441,6 +475,8 @@ export default function CSRImplementationPartner() {
 
                 </Link>
 
+                {/* PARTNER WITH US */}
+
                 <a
                   href="#csr-enquiry"
                   className="group inline-flex items-center justify-center gap-2 rounded-xl border border-[#061B50]/15 bg-white px-5 py-3 text-sm font-bold text-[#061B50] transition-all duration-300 hover:-translate-y-1 hover:border-[#061B50] hover:bg-[#F4F7FD]"
@@ -448,6 +484,7 @@ export default function CSRImplementationPartner() {
                   {t.secondaryCTA}
 
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+
                 </a>
 
               </div>
@@ -456,87 +493,190 @@ export default function CSRImplementationPartner() {
 
           </div>
 
-          {/* ================================= */}
-          {/* RIGHT SIDE - LARGE FULL POSTER */}
-          {/* ================================= */}
+          {/* ====================================
+              RIGHT SIDE - BOTH IMAGES
+          ==================================== */}
 
           <div className="min-w-0 lg:col-span-7">
 
-            <Reveal direction="right" delay={130}>
+            <div className="grid items-start gap-5 sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-4 xl:gap-6">
 
-              <div className="relative">
+              {/* ====================================
+                  IMAGE 01 - GDA TRAINING POSTER
+              ==================================== */}
 
-                {/* DECORATIVE BACKGROUND */}
-                <div className="absolute -right-3 -top-3 h-full w-full rounded-[24px] bg-orange-50 sm:-right-4 sm:-top-4" />
+              <Reveal
+                direction="right"
+                delay={130}
+                className="min-w-0"
+              >
 
-                {/* IMAGE CONTAINER */}
-                <div className="csr-partner-poster group relative overflow-hidden rounded-[22px] border border-slate-200 bg-white p-1.5 shadow-[0_20px_60px_rgba(6,27,80,0.14)] sm:p-2">
+                <div className="relative">
 
-                  {/* FULL IMAGE - NO CROPPING */}
-                  <img
-                    src="/csrcourese.jpeg"
-                    alt={
-                      language === "mr"
-                        ? "सक्षम फाउंडेशन आणि द मा फोई फाउंडेशन यांच्या GDA प्रशिक्षण उपक्रमाचे माहितीपत्रक"
-                        : "Saksham Foundation and The Ma Foi Foundation GDA training initiative poster"
-                    }
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-auto w-full rounded-[16px] object-contain transition-transform duration-700 ease-out group-hover:scale-[1.015]"
-                  />
+                  {/* DECORATIVE BACKGROUND */}
 
-                  {/* MIRROR SHINE */}
-                  <span
+                  <div
                     aria-hidden="true"
-                    className="csr-partner-poster-shine pointer-events-none absolute inset-0"
+                    className="absolute -right-2 -top-2 h-full w-full rounded-[24px] bg-orange-50"
                   />
+
+                  {/* POSTER IMAGE CARD */}
+
+                  <div className="csr-partner-poster group relative overflow-hidden rounded-[22px] border border-slate-200 bg-white p-1.5 shadow-[0_20px_60px_rgba(6,27,80,0.12)] sm:p-2">
+
+                    <img
+                      src="/csrcourese.jpeg"
+                      alt={
+                        isMarathi
+                          ? "सक्षम फाउंडेशन आणि द मा फोई फाउंडेशन यांच्या GDA प्रशिक्षण उपक्रमाचे माहितीपत्रक"
+                          : "Saksham Foundation and The Ma Foi Foundation GDA training initiative poster"
+                      }
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full rounded-[16px] object-contain transition-transform duration-700 ease-out group-hover:scale-[1.015]"
+                    />
+
+                    {/* MIRROR SHINE */}
+
+                    <span
+                      aria-hidden="true"
+                      className="csr-partner-poster-shine pointer-events-none absolute inset-0"
+                    />
+
+                  </div>
 
                 </div>
 
-                {/* COMPACT IMAGE CAPTION */}
-                <div className="mt-4 flex items-center gap-3">
+                {/* POSTER CAPTION */}
+
+                <div className="mt-4 flex items-start gap-2.5">
 
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700">
+
                     <ShieldCheck className="h-4 w-4" />
+
                   </div>
 
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-orange-600">
+                  <div className="min-w-0">
+
+                    <p className="text-[10px] font-bold uppercase leading-5 tracking-[0.08em] text-orange-600">
                       {t.posterLabel}
                     </p>
 
-                    <p className="mt-0.5 text-xs font-medium text-slate-600">
+                    <p className="mt-0.5 text-xs font-medium leading-5 text-slate-600">
                       {t.posterCaption}
                     </p>
+
                   </div>
 
                 </div>
 
-              </div>
+              </Reveal>
 
-            </Reveal>
+              {/* ====================================
+                  IMAGE 02 - APPRECIATION MEMENTO
+              ==================================== */}
+
+              <Reveal
+                direction="right"
+                delay={250}
+                className="min-w-0"
+              >
+
+                <div className="relative">
+
+                  {/* DECORATIVE BACKGROUND */}
+
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-2 -top-2 h-full w-full rounded-[24px] bg-blue-50"
+                  />
+
+                  {/* MEMENTO IMAGE CARD */}
+
+                  <div className="csr-partner-poster group relative overflow-hidden rounded-[22px] border border-slate-200 bg-white p-2 shadow-[0_20px_60px_rgba(6,27,80,0.12)] sm:p-3">
+
+                    {/* FULL IMAGE - NO CROPPING */}
+
+                    <div className="flex w-full items-center justify-center overflow-hidden rounded-[16px] bg-white">
+
+                      <img
+                        src="/ma.jpeg"
+                        alt={
+                          isMarathi
+                            ? "द मा फोई फाउंडेशनचे प्रशंसा स्मृतिचिन्ह"
+                            : "The Ma Foi Foundation appreciation memento in recognition of support"
+                        }
+                        loading="lazy"
+                        decoding="async"
+                        className="block h-auto w-full max-w-[340px] object-contain transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                      />
+
+                    </div>
+
+                    {/* MIRROR SHINE */}
+
+                    <span
+                      aria-hidden="true"
+                      className="csr-partner-poster-shine pointer-events-none absolute inset-0"
+                    />
+
+                  </div>
+
+                </div>
+
+                {/* MEMENTO CAPTION */}
+
+                <div className="mt-4 flex items-start gap-2.5">
+
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-50 text-orange-600">
+
+                    <Award className="h-5 w-5" />
+
+                  </div>
+
+                  <div className="min-w-0">
+
+                    <p className="text-[10px] font-bold uppercase leading-5 tracking-[0.08em] text-orange-600">
+                      {t.awardLabel}
+                    </p>
+
+                    <p className="mt-0.5 text-xs font-medium leading-5 text-slate-600">
+                      {t.awardCaption}
+                    </p>
+
+                  </div>
+
+                </div>
+
+              </Reveal>
+
+            </div>
 
           </div>
 
         </div>
 
-        {/* ================================= */}
-        {/* FOOTNOTE */}
-        {/* ================================= */}
+        {/* ====================================
+            FOOTNOTE
+        ==================================== */}
 
         <Reveal direction="up" delay={100}>
+
           <p className="mt-9 border-t border-slate-100 pt-5 text-xs leading-6 text-slate-500">
             {t.note}
           </p>
+
         </Reveal>
 
       </div>
 
-      {/* ================================= */}
-      {/* ANIMATIONS */}
-      {/* ================================= */}
+      {/* ====================================
+          ANIMATIONS & CUSTOM STYLES
+      ==================================== */}
 
       <style>{`
+
         /* BACKGROUND FLOAT */
 
         @keyframes csrPartnerFloat {
@@ -549,9 +689,20 @@ export default function CSRImplementationPartner() {
           }
         }
 
-        #csr-implementation-partner .csr-partner-orb {
+        #csr-implementation-partner
+        .csr-partner-orb {
           animation: csrPartnerFloat 12s
             ease-in-out infinite;
+        }
+
+        /* FULL IMAGE - NO CROPPING */
+
+        #csr-implementation-partner
+        .csr-partner-poster img {
+          display: block;
+          max-width: 100%;
+          height: auto;
+          object-fit: contain;
         }
 
         /* HIGHLIGHT ICON HOVER */
@@ -564,6 +715,23 @@ export default function CSRImplementationPartner() {
         #csr-implementation-partner
         .csr-highlight:hover svg {
           transform: translateY(-2px) rotate(-5deg);
+        }
+
+        /* IMAGE CARD HOVER */
+
+        #csr-implementation-partner
+        .csr-partner-poster {
+          transition:
+            box-shadow 400ms ease,
+            border-color 400ms ease;
+        }
+
+        #csr-implementation-partner
+        .csr-partner-poster:hover {
+          border-color: rgba(249, 115, 22, 0.25);
+
+          box-shadow:
+            0 25px 65px rgba(6, 27, 80, 0.16);
         }
 
         /* IMAGE SHINE */
@@ -605,7 +773,7 @@ export default function CSRImplementationPartner() {
           }
         }
 
-        /* CTA SHINE */
+        /* CTA BUTTON SHINE */
 
         .csr-partner-btn-shine {
           background: linear-gradient(
@@ -634,19 +802,52 @@ export default function CSRImplementationPartner() {
           outline-offset: 4px;
         }
 
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 639px) {
+          #csr-implementation-partner
+          .csr-partner-poster {
+            border-radius: 18px;
+          }
+        }
+
         /* REDUCED MOTION */
 
         @media (prefers-reduced-motion: reduce) {
-          #csr-implementation-partner .csr-partner-orb,
-          #csr-implementation-partner .csr-partner-poster-shine {
+
+          #csr-implementation-partner
+          .csr-partner-orb,
+
+          #csr-implementation-partner
+          .csr-partner-poster-shine {
             animation: none !important;
           }
 
-          #csr-implementation-partner .csr-partner-btn-shine {
+          #csr-implementation-partner
+          .csr-partner-btn-shine,
+
+          #csr-implementation-partner
+          .csr-partner-poster,
+
+          #csr-implementation-partner
+          .csr-partner-poster img,
+
+          #csr-implementation-partner
+          .csr-highlight,
+
+          #csr-implementation-partner
+          .csr-highlight svg {
             transition: none !important;
           }
+
+          #csr-implementation-partner
+          .csr-partner-poster:hover img {
+            transform: none !important;
+          }
         }
+
       `}</style>
+
     </section>
   );
 }
