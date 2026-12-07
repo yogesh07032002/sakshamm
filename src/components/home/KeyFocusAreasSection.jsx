@@ -147,43 +147,31 @@ const focusAreaStyles = [
     icon: Sparkles,
     color: "#F97316",
     soft: "#FFF3E8",
-    image:
-      "/skill.png",
   },
   {
     icon: Users,
     color: "#2563EB",
     soft: "#EFF6FF",
-    image:
-      "/women.png",
   },
   {
     icon: HeartPulse,
     color: "#059669",
     soft: "#ECFDF5",
-    image:
-      "/healthcare.png",
   },
   {
     icon: Laptop,
     color: "#0891B2",
     soft: "#ECFEFF",
-    image:
-      "/digital.png",
   },
   {
     icon: Briefcase,
     color: "#7C3AED",
     soft: "#F5F3FF",
-    image:
-      "/livelihood.png",
   },
   {
     icon: Globe2,
     color: "#E11D48",
     soft: "#FFF1F2",
-    image:
-      "/education.png",
   },
 ];
 
@@ -389,21 +377,14 @@ export default function KeyFocusAreasSection() {
 
               <div className="saksham-focus-image-frame relative h-[420px] lg:h-full">
 
-                {/* IMAGES WITH CROSSFADE + ZOOM */}
-                {focusAreaStyles.map((item, index) => (
-                  <img
-                    key={index}
-                    src={item.image}
-                    alt={t.focusAreas[index].title}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                    className={`saksham-focus-photo absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-in-out ${
-                      active === index
-                        ? "saksham-focus-photo-active scale-100 opacity-100"
-                        : "pointer-events-none scale-110 opacity-0"
-                    }`}
-                  />
-                ))}
+                {/* FIXED IMAGE */}
+                <img
+                  src="/g47.jpeg"
+                  alt={t.imageBadge}
+                  loading="lazy"
+                  decoding="async"
+                  className="saksham-focus-photo saksham-focus-photo-active absolute inset-0 h-full w-full object-cover"
+                />
 
                 {/* IMAGE GRADIENT */}
                 <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-[#061B50] via-[#061B50]/25 to-transparent" />
@@ -448,26 +429,6 @@ export default function KeyFocusAreasSection() {
                   <p className="max-w-sm text-sm leading-relaxed text-white/80">
                     {t.imageDescription}
                   </p>
-
-                  {/* IMAGE INDICATORS */}
-                  <div className="mt-6 flex items-center gap-2">
-
-                    {focusAreaStyles.map((_, index) => (
-                      <button
-                        key={index}
-                        type="button"
-                        aria-label={`${t.showArea} ${t.focusAreas[index].title}`}
-                        aria-pressed={active === index}
-                        onClick={() => setActive(index)}
-                        className={`h-1.5 rounded-full transition-all duration-300 ${
-                          active === index
-                            ? "w-9 bg-orange-400"
-                            : "w-3 bg-white/50 hover:bg-white"
-                        }`}
-                      />
-                    ))}
-
-                  </div>
                 </div>
 
               </div>
